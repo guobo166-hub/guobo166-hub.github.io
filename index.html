@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduate Application Portfolio</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#333333',
+                        accent: '#666666',
+                        light: '#f5f5f5',
+                        dark: '#121212',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                background-image: linear-gradient(to right, #ffffff, #999999);
+            }
+        }
+    </style>
+    
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #f5f5f5;
+        }
+        
+        .hero-bg {
+            background-image: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/34fbbe05d5c4418cae5191c9ffb6b300~tplv-a9rns2rl98-image.image?rcl=2025111015365238DEA03E063691FAC5CA&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765352244&x-signature=98FNVjrYqO6ryOvnFnpGtygPH%2BE%3D');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .section-bg {
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(4px);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #ffffff;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .video-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .video-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .contact-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .contact-icon:hover {
+            transform: translateY(-3px);
+            color: #ffffff;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            position: fixed;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .progress-bar {
+            height: 3px;
+            background: white;
+            width: 0%;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 999;
+            padding-top: 80px;
+            text-align: center;
+        }
+        
+        .mobile-menu a {
+            display: block;
+            padding: 20px 15px;
+            font-size: 24px;
+            color: #cccccc;
+            transition: color 0.3s ease;
+        }
+        
+        .mobile-menu a:hover {
+            color: #ffffff;
+        }
+        
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="header">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold text-white">Portfolio</a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#works" class="nav-link text-gray-300 hover:text-white transition-all-300">Works</a>
+                <a href="#about" class="nav-link text-gray-300 hover:text-white transition-all-300">About</a>
+                <a href="#research" class="nav-link text-gray-300 hover:text-white transition-all-300">Research</a>
+                <a href="#contact" class="nav-link text-gray-300 hover:text-white transition-all-300">Contact</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white focus:outline-none" id="menuBtn">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu text-white" id="closeMenu">&times;</span>
+        <a href="#hero" class="mobile-nav-link">Home</a>
+        <a href="#works" class="mobile-nav-link">Works</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#research" class="mobile-nav-link">Research</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+    </div>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="absolute inset-0 bg-black bg-opacity-70"></div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fade-in text-white">
+                Bohao Guo
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto animate-fade-in delay-200">
+                Graduate Student | Filmmaker | Researcher
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in delay-300">
+                <a href="#works" class="px-8 py-3 bg-white text-black font-medium hover:bg-gray-200 transition-all-300 rounded-md">
+                    View My Work
+                </a>
+                <a href="#contact" class="px-8 py-3 border border-white text-white font-medium hover:bg-white hover:text-black transition-all-300 rounded-md">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#works" class="text-white">
+                <i class="fa fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Works Section -->
+    <section id="works" class="py-20 section-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">My Works</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    A collection of my professional projects, including microfilms, TVCs, documentaries, and personal IP development.
+                </p>
+            </div>
+            
+            <!-- Video Categories -->
+            <div class="relative mb-12">
+                <div class="flex justify-center overflow-x-auto scrollbar-hide pb-4">
+                    <div class="flex space-x-4 min-w-max px-4">
+                        <button class="video-filter-btn active px-6 py-2 rounded-full bg-white text-black font-medium" data-filter="all">
+                            All
+                        </button>
+                        <button class="video-filter-btn px-6 py-2 rounded-full bg-gray-800 text-white font-medium hover:bg-gray-700 transition-all-300" data-filter="microfilm">
+                            Microfilm
+                        </button>
+                        <button class="video-filter-btn px-6 py-2 rounded-full bg-gray-800 text-white font-medium hover:bg-gray-700 transition-all-300" data-filter="tvc">
+                            TVC
+                        </button>
+                        <button class="video-filter-btn px-6 py-2 rounded-full bg-gray-800 text-white font-medium hover:bg-gray-700 transition-all-300" data-filter="documentary">
+                            Documentary
+                        </button>
+                        <button class="video-filter-btn px-6 py-2 rounded-full bg-gray-800 text-white font-medium hover:bg-gray-700 transition-all-300" data-filter="promotional-video">
+                            Promotional Video
+                        </button>
+                        <button class="video-filter-btn px-6 py-2 rounded-full bg-gray-800 text-white font-medium hover:bg-gray-700 transition-all-300" data-filter="personal-ip">
+                            Personal IP
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div class="flex justify-center mt-2 text-xs text-gray-400">
+                    <i class="fa fa-arrows-h mr-1"></i> Swipe to see more categories
+                </div>
+            </div>
+            
+            <!-- Video Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Documentary Category -->
+                <!-- Project 5: Return to the Wild Documentary -->
+                <div class="video-card group relative overflow-hidden rounded-lg cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300" data-category="documentary">
+                    <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/82c8084a71f84546a262e7c9925bd97b.png~tplv-a9rns2rl98-24:720:720.png?rcl=202511130930548F086EE9B4D25853F438&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763602254&x-signature=rKnLsmzhw722%2Bx4b045q3GKFzfY%3D" 
+                         alt="Return to the Wild Documentary" 
+                         class="w-full h-64 object-cover transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3 class="text-xl font-bold text-white mb-2">Return to the Wild</h3>
+                            <p class="text-gray-300 mb-4">Role: Screenwriter. Documentary about a city person returning to rural life. Explores the journey of urban-rural transition and self-discovery.</p>
+                            <a href="https://1drv.ms/f/c/5d5be5d0838aaf91/EnJQtLMqaBBFpdWwH5YZOYYB4Dgdlyi3jZnJmVTC8oGF0w" target="_blank" class="px-4 py-2 bg-white text-black rounded-full hover:bg-gray-200 transition-all-300 inline-block">
+                                <i class="fa fa-link mr-2"></i> View Project
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promotional Video Category -->
+                <!-- Project 6: Australia Nicola's Machinery Corporate Film -->
+                <div class="video-card group relative overflow-hidden rounded-lg cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300" data-category="promotional-video">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/c8df8677dc854dbaa01ffb2590217181.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251113091028C00C5B6524B6ED4A743F&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763601028&x-signature=XR%2BWcogtMbVmSfCb4hKO6GxCM%2BE%3D" 
+                         alt="Australia Nicola's Machinery Corporate Film" 
+                         class="w-full h-64 object-cover transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3 class="text-xl font-bold text-white mb-2">Nicola's Machinery Corporate Film</h3>
+                            <p class="text-gray-300 mb-4">Role: Integrated Marketing Planner. Localized corporate film for Australian agricultural machinery company, shot on location in Sydney.</p>
+                            <a href="https://1drv.ms/v/c/5d5be5d0838aaf91/EYoHAyps1GlHos8ZGoHvN4cB8WC17ExpFBpVsObbrdJi9w" target="_blank" class="px-4 py-2 bg-white text-black rounded-full hover:bg-gray-200 transition-all-300 inline-block">
+                                <i class="fa fa-link mr-2"></i> View Project
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Microfilm Category -->
+                <!-- Project 1: Shenzhen CDC Food Safety Mini-Drama -->
+                <div class="video-card group relative overflow-hidden rounded-lg cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300" data-category="microfilm">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/53313592b74e49998c1365b7b3a5c6d1.png~tplv-a9rns2rl98-24:720:720.png?rcl=202511130901393C84DF38CFCCA345E898&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763600500&x-signature=13ZrLu6QHb04lopXYzFkHyHGWP4%3D" 
+                         alt="Shenzhen CDC Food Safety Mini-Drama" 
+                         class="w-full h-64 object-cover transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3 class="text-xl font-bold text-white mb-2">Food Safety Mini-Drama Series</h3>
+                            <p class="text-gray-300 mb-4 line-clamp-3 md:line-clamp-none">Role: Screenwriter & Director. 5 short dramas about food poisoning prevention for Shenzhen CDC, achieving 42% increase in user engagement.</p>
+                            <a href="https://v.douyin.com/QwvfEme78hA/" target="_blank" class="px-4 py-2 bg-white text-black rounded-full hover:bg-gray-200 transition-all-300 inline-block">
+                                <i class="fa fa-link mr-2"></i> View on Douyin
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2: Corporate Culture Microfilm of China Pingmei -->
+                <div class="video-card group relative overflow-hidden rounded-lg cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300" data-category="microfilm">
+                    <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/44eedc75c658431dbe4e6a2ac7ae5968.png~tplv-a9rns2rl98-24:720:720.png?rcl=202511130907425A4C75619FDE98272EA8&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763600862&x-signature=jV9Hf9IDandR1z%2B3eK7zSlY%2FZ3s%3D" 
+                         alt="Corporate Culture Microfilm of China Pingmei" 
+                         class="w-full h-64 object-cover transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3 class="text-xl font-bold text-white mb-2">Corporate Culture Microfilm of China Pingmei</h3>
+                            <p class="text-gray-300 mb-4 line-clamp-3 md:line-clamp-none">Role: Executive Director. A microfilm showcasing the corporate culture and values of China Pingmei Group.</p>
+                            <a href="https://1drv.ms/v/c/5d5be5d0838aaf91/EUfjAQv5fFdAua9jvFdbCGsB7WB5spbG0UnQs0o6yE1MDA" target="_blank" class="px-4 py-2 bg-white text-black rounded-full hover:bg-gray-200 transition-all-300 inline-block">
+                                <i class="fa fa-link mr-2"></i> View Project
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Prisoner Student Microfilm -->
+                <div class="video-card group relative overflow-hidden rounded-lg cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300" data-category="microfilm">
+                    <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/cdd73a203a2847b68ad67b7ac174744f.jpg~tplv-a9rns2rl98-24:720:720.image?rcl=202511131644530ADD5773DF24B77D8112&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763628294&x-signature=RT10lUTCZ5iZlXrL6xNOzL5EiAM%3D" 
+                         alt="Prisoner Student Microfilm" 
+                         class="w-full h-64 object-cover transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3 class="text-xl font-bold text-white mb-2">Prisoner</h3>
+                            <p class="text-gray-300 mb-4">Role: Director & Cinematographer. A student film produced and completed on an extremely low budget.</p>
+                            <a href="https://1drv.ms/v/c/5d5be5d0838aaf91/ER5-7EoBPAtEkPtw8oy9m8MBGnjCevukSxwVLcVR5ZTAgw" target="_blank" class="px-4 py-2 bg-white text-black rounded-full hover:bg-gray-200 transition-all-300 inline-block">
+                                <i class="fa fa-link mr-2"></i> View Project
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TVC Category -->
+                <!-- Project 2: Shenling Jianpiwei TVC -->
+                <div class="video-card group relative overflow-hidden rounded-lg cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300" data-category="tvc">
+                    <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ee7a8e2368d04645b3835f4fe0e47dcf.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251113085051525F270742341326D4E5&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763599851&x-signature=R9dcazgBxBgdvct%2B5KOUhmGuSCA%3D" 
+                         alt="Shenling Jianpiwei TVC" 
+                         class="w-full h-64 object-cover transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3 class="text-xl font-bold text-white mb-2">Shenling Jianpiwei TVC</h3>
+                            <p class="text-gray-300 mb-4 line-clamp-3 md:line-clamp-none">Role: Creative Planner & Producer. TV commercial for traditional Chinese medicine product, using data visualization for market analysis.</p>
+                            <a href="https://1drv.ms/v/c/5d5be5d0838aaf91/EQuxfVPPOhVGkQm0vI33VJkBxozbWgGkvmvXNBXuhAFSVw" target="_blank" class="px-4 py-2 bg-white text-black rounded-full hover:bg-gray-200 transition-all-300 inline-block">
+                                <i class="fa fa-link mr-2"></i> View Project
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Strawberry Wants to Talk About Personal IP -->
+                <div class="video-card group relative overflow-hidden rounded-lg cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300" data-category="personal-ip">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/4013afb5d8b2400fbfbeaf767e664362.jpg~tplv-a9rns2rl98-24:720:720.image?rcl=20251113092524CE1EE7261B46320496BD&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763601924&x-signature=d%2FqFEI%2B4eDeACpbWrpJoMmNQSiM%3D" 
+                         alt="Strawberry Wants to Talk About Personal IP" 
+                         class="w-full h-64 object-cover transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3 class="text-xl font-bold text-white mb-2">Strawberry Wants to Talk About</h3>
+                            <p class="text-gray-300 mb-4">Role: Creative Planner. Responsible for commercial personal IP development, content strategy formulation, and brand-building-oriented video production.</p>
+                            <a href="https://1drv.ms/f/c/5d5be5d0838aaf91/EnJQtLMqaBBFpdWwH5YZOYYB4Dgdlyi3jZnJmVTC8oGF0w" target="_blank" class="px-4 py-2 bg-white text-black rounded-full hover:bg-gray-200 transition-all-300 inline-block">
+                                <i class="fa fa-link mr-2"></i> View Project
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+            
+            <!-- Video Access Tip -->
+            <div class="mt-12 text-center text-gray-400 bg-gray-800 p-6 rounded-lg">
+                <p><i class="fa fa-info-circle mr-2"></i> If you are unable to access the videos, please use a global VPN connected to Hong Kong.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Profile Image -->
+                <div class="md:w-1/3">
+                    <div class="relative">
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/822f071e552048aca17adc07acff83f0.jpg~tplv-a9rns2rl98-24:720:720.image?rcl=20251113094054A99A2D5952EF6D0A0F39&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763602854&x-signature=2nz95G54wga8%2BUkyAmUHY7v1N%2BA%3D" 
+                             alt="Profile Picture" 
+                             class="w-full rounded-lg shadow-xl">
+                        <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-lg shadow-lg">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-black">1.3</div>
+                                <div class="text-sm text-gray-600">Years of Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- About Content -->
+                <div class="md:w-2/3">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">About Me</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        I am a filmmaker and media creator with a background in Broadcasting and Television Directing. My creative and research interests focus on visual storytelling, brand strategy, and film aesthetics. Through systematic training in film production, I have developed a comprehensive understanding of narrative construction and visual expression.
+                    </p>
+                    <p class="text-gray-300 mb-8 leading-relaxed">
+                        Throughout my experience in short film and commercial projects, I have continuously explored the balance between art and strategy—examining how visual language can evoke emotion while shaping brand identity. I believe that the power of cinema lies not only in storytelling itself, but also in its ability to transform abstract ideas into tangible sensory experiences.
+                    </p>
+                    
+                    <!-- Skills -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">Skills</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <i class="fa fa-film text-2xl mb-2"></i>
+                                <div>Film Directing</div>
+                            </div>
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <i class="fa fa-pencil text-2xl mb-2"></i>
+                                <div>Scriptwriting</div>
+                            </div>
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <i class="fa fa-video-camera text-2xl mb-2"></i>
+                                <div>Cinematography</div>
+                            </div>
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <i class="fa fa-microphone text-2xl mb-2"></i>
+                                <div>Sound Recording</div>
+                            </div>
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <i class="fa fa-sitemap text-2xl mb-2"></i>
+                                <div>Strategy Plan</div>
+                            </div>
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <i class="fa fa-lightbulb-o text-2xl mb-2"></i>
+                                <div>AI Content Generation</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Education -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">Education</h3>
+                        <div class="space-y-4">
+                            <div class="border-l-2 border-white pl-4">
+                                <div class="text-lg font-medium">Bachelor of Arts in Radio and Television Directing</div>
+                                <div class="text-gray-400">Pingdingshan University, 09/2021 - 07/2025</div>
+                                <div class="text-gray-400">GPA: 82.6/100</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Honours & Awards -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Honours & Awards</h3>
+                        <div class="space-y-3">
+                            <div class="flex">
+                                <div class="mr-3 text-gray-400">•</div>
+                                <div>
+                                    <div class="font-medium">Third Prize, Henan Provincial College Student Film & Image Competition (Microfilm Category)</div>
+                                    <div class="text-gray-400 text-sm">11/2024</div>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="mr-3 text-gray-400">•</div>
+                                <div>
+                                    <div class="font-medium">Best Story Film Award, 14th "Light & Shadow World" Film Festival, Pingdingshan University</div>
+                                    <div class="text-gray-400 text-sm">10/2024</div>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="mr-3 text-gray-400">•</div>
+                                <div>
+                                    <div class="font-medium">First Prize, National Security Education Short Video Competition</div>
+                                    <div class="text-gray-400 text-sm">01/2024</div>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="mr-3 text-gray-400">•</div>
+                                <div>
+                                    <div class="font-medium">Best Volunteer, 9th "Flourishing Youth" National Youth Art Exhibition</div>
+                                    <div class="text-gray-400 text-sm">06/2023</div>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="mr-3 text-gray-400">•</div>
+                                <div>
+                                    <div class="font-medium">Finalist Award, China University Student Advertising Art Competition (College Award)</div>
+                                    <div class="text-gray-400 text-sm">08/2022</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Research Section -->
+    <section id="research" class="py-20 section-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Professional Experience</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    My professional experience spans across film production, advertising, and media research, with a focus on storytelling and visual communication.
+                </p>
+            </div>
+            
+            <!-- Internships -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-8">Internships</h3>
+                
+                <!-- Internship 1 -->
+                <div class="bg-gray-900 p-6 rounded-lg shadow-lg mb-6">
+                    <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <h4 class="text-xl font-bold">Shenzhen Zhongdao Cultural Communication Co., Ltd.</h4>
+                        <div class="text-gray-400">10/2024-01/2025</div>
+                    </div>
+                    <div class="text-lg font-medium mb-4">Director & Scriptwriter</div>
+                    <ul class="list-disc pl-5 text-gray-300 space-y-2 mb-4">
+                        <li>Created scripts and directed new media content for major hospitals and Shenzhen CDC, including health education short videos, food safety mini-dramas, and institutional promotional films</li>
+                        <li>Acted as on-site director and cinematographer to ensure visual tone and narrative rhythm</li>
+                    </ul>
+                    
+                    <div class="mb-4">
+                        <div class="font-medium mb-2">Key Projects:</div>
+                        <ul class="list-disc pl-5 text-gray-300 space-y-2">
+                            <li><span class="font-medium">Shenzhen CDC Food Safety Awareness Mini-Drama Project:</span> Led the scriptwriting and directing of 5 short dramas centered on food poisoning prevention. The series achieved a 42% increase in user engagement on Shenzhen CDC's official social media platforms; Incorporated AI technology to generate video and image materials, reducing production costs</li>
+                            <li><span class="font-medium">Brand Film for Nanshan District People's Hospital:</span> Conceptualized and directed a brand video highlighting the hospital's humanistic care, international outlook, and professionalism; Successfully assisted the hospital in applying for international hospital accreditation indicators and completed the placement of promotional content on video platforms</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Internship 2 -->
+                <div class="bg-gray-900 p-6 rounded-lg shadow-lg mb-6">
+                    <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <h4 class="text-xl font-bold">Shenzhen Qisan Cultural Media Co., Ltd.</h4>
+                        <div class="text-gray-400">07/2024-09/2024</div>
+                    </div>
+                    <div class="text-lg font-medium mb-4">Advertising Creative Planner</div>
+                    <ul class="list-disc pl-5 text-gray-300 space-y-2 mb-4">
+                        <li>Conducted market research, competitive analysis, and developed integrated marketing and digital advertising proposals</li>
+                        <li>Designed and executed creative campaigns for China Resources Pharmaceutical and Yunnan Kunming Pharmaceutical, with both campaigns successfully winning the bid and being launched nationwide</li>
+                    </ul>
+                    
+                    <div class="mb-4">
+                        <div class="font-medium mb-2">Key Projects:</div>
+                        <ul class="list-disc pl-5 text-gray-300 space-y-2">
+                            <li><span class="font-medium">Australia Nicola's Machinery Corporate Film:</span> Conducted industry report analyses, administered surveys, and performed field research in Sydney to gain insight into local culture and agricultural development, assisting local Chinese enterprises in producing localized films</li>
+                            <li><span class="font-medium">Shenling Jianpiwei TVC:</span> Drafted the full creative campaign, utilized Excel and Power BI for data visualization in market insight and advertising strategy development, derived comprehensive creative proposals based on the analysis, and managed production logistics, and oversaw cross-departmental coordination. The project was successfully approved and launched</li>
+                            <li><span class="font-medium">China Resources 999 Antiviral Print Ad Campaign:</span> Proposed campaign strategy and core creative concept emphasizing product efficiency during flu season, collaborating with design teams to deliver a visually compelling ad series</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Internship 3 -->
+                <div class="bg-gray-900 p-6 rounded-lg shadow-lg">
+                    <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <h4 class="text-xl font-bold">Pingdingshan Shanseqing Cultural Communication Co., Ltd.</h4>
+                        <div class="text-gray-400">08/2023-06/2024</div>
+                    </div>
+                    <div class="text-lg font-medium mb-4">Director & Cinematographer</div>
+                    <ul class="list-disc pl-5 text-gray-300 space-y-2 mb-4">
+                        <li>Directed and filmed micro-movies for government departments and political institutions</li>
+                        <li>Responsible for lighting setup, camera operation, and equipment maintenance</li>
+                    </ul>
+                    
+                    <div class="mb-4">
+                        <div class="font-medium mb-2">Key Projects:</div>
+                        <ul class="list-disc pl-5 text-gray-300 space-y-2">
+                            <li><span class="font-medium">Pingmei General Hospital TVC:</span> Served as Director of Photography, using BMD URSA 6K for principal shooting, managing data workflows and ensuring equipment safety</li>
+                            <li><span class="font-medium">China Pingmei Shenma Group Micro-Movie:</span> Served as Assistant Director, planning shooting schedules, coordinating multiple departments, and ensuring production efficiency</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Extracurricular Activities -->
+            <div>
+                <h3 class="text-2xl font-bold mb-8">Extracurricular Activities</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Activity 1 -->
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between mb-4">
+                            <h4 class="text-xl font-bold">Director, University Student Film Studio</h4>
+                            <div class="text-gray-400">2022–2025</div>
+                        </div>
+                        <ul class="list-disc pl-5 text-gray-300 space-y-2">
+                            <li>Led a production team to undertake commercial film projects for local enterprises and government departments</li>
+                            <li>Established standardized workflows and training models, securing long-term partnerships with 4-5 institutions, including the Publicity Departments of Pingdingshan Xinhua District Police and Pingdingshan Public Security Bureau</li>
+                            <li>Completed five commercial film projects and successfully launched them across multiple media platforms, achieving an average viewership of over 30,000 per release</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Activity 2 -->
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between mb-4">
+                            <h4 class="text-xl font-bold">Volunteer, Pingdingshan College Entrance Examination Service</h4>
+                            <div class="text-gray-400">2023</div>
+                        </div>
+                        <ul class="list-disc pl-5 text-gray-300 space-y-2">
+                            <li>Assisted over 200 students with logistical support during the national exam period</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Activity 3 -->
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between mb-4">
+                            <h4 class="text-xl font-bold">Volunteer Photographer, 2019 French Super Cup (Shenzhen)</h4>
+                            <div class="text-gray-400">2019</div>
+                        </div>
+                        <ul class="list-disc pl-5 text-gray-300 space-y-2">
+                            <li>Captured 100+ professional sports photographs for the event organizers</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Skills & Interests -->
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold mb-4">Personal Skills & Interests</h4>
+                        <ul class="list-disc pl-5 text-gray-300 space-y-2">
+                            <li><span class="font-medium">Languages:</span> IELTS: 7 (09/2025); Certificate: UAV Pilot (Level 3 Advanced Operator) (04/2025)</li>
+                            <li><span class="font-medium">Photography:</span> Started practicing and applying photography since high school, collaborating with models to capture and produce over 1,000 portrait photographs</li>
+                            <li><span class="font-medium">Film Sound Recording:</span> Possess practical experience in sound recording and proficient in using audio equipment for film audio capture; participated multiple times as a sound recorder in student film productions at Sichuan Communication University and Beijing Film Academy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </section>
+    
+    
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 section-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Contact Me</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    I welcome opportunities for collaboration, research partnerships, and graduate study. 
+                    Please feel free to get in touch.
+                </p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <!-- Contact Information -->
+                <div class="md:w-1/2">
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-xl h-full">
+                        <h3 class="text-2xl font-bold mb-6">Get In Touch</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-1">Email</h4>
+                                    <p class="text-gray-300">guobohao030813@163.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-phone text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-1">Phone</h4>
+                                    <p class="text-gray-300">+86 18126285595</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-1">Location</h4>
+                                    <p class="text-gray-300">28 Rongchao Garden, Longgang District<br>Shenzhen, Guangdong Province</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold mb-4">Connect With Me</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fa fa-weixin text-xl text-white mr-4"></i>
+                                    <span class="text-gray-300">WeChat: g2560116465</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-qq text-xl text-white mr-4"></i>
+                                    <span class="text-gray-300">QQ: 2560116465</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="md:w-1/2">
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-xl">
+                        <h3 class="text-2xl font-bold mb-6">Send Me a Message</h3>
+                        
+                        <form id="contactForm">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-gray-300 mb-2">Name</label>
+                                    <input type="text" id="name" class="w-full bg-gray-800 border border-gray-700 rounded-md px-4 py-2 text-white focus:outline-none focus:border-white">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-300 mb-2">Email</label>
+                                    <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 rounded-md px-4 py-2 text-white focus:outline-none focus:border-white">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="subject" class="block text-gray-300 mb-2">Subject</label>
+                                <input type="text" id="subject" class="w-full bg-gray-800 border border-gray-700 rounded-md px-4 py-2 text-white focus:outline-none focus:border-white">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-300 mb-2">Message</label>
+                                <textarea id="message" rows="5" class="w-full bg-gray-800 border border-gray-700 rounded-md px-4 py-2 text-white focus:outline-none focus:border-white"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full py-3 bg-white text-black font-medium hover:bg-gray-200 transition-all-300 rounded-md">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-black py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-bold text-white mb-2">GUO Bohao</h2>
+                    <p class="text-gray-400">Radio and Television Directing | Filmmaker | Creative Producer</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#works" class="text-gray-400 hover:text-white transition-all-300">Works</a>
+                    <a href="#about" class="text-gray-400 hover:text-white transition-all-300">About</a>
+                    <a href="#research" class="text-gray-400 hover:text-white transition-all-300">Research</a>
+                    <a href="#projects" class="text-gray-400 hover:text-white transition-all-300">Projects</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-all-300">Contact</a>
+                </div>
+            </div>
+            
+            <hr class="border-gray-800 my-8">
+            
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 mb-4 md:mb-0">&copy; 2025 GUO Bohao. All rights reserved.</p>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-white transition-all-300">
+                        <i class="fa fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-all-300">
+                        <i class="fa fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-all-300">
+                        <i class="fa fa-vimeo"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-all-300">
+                        <i class="fa fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-black', 'bg-opacity-90', 'shadow-lg');
+                header.classList.remove('py-4');
+                header.classList.add('py-2');
+            } else {
+                header.classList.remove('bg-black', 'bg-opacity-90', 'shadow-lg');
+                header.classList.add('py-4');
+                header.classList.remove('py-2');
+            }
+        });
+        
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+        
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Add active class to clicked nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Video Filter
+        const filterBtns = document.querySelectorAll('.video-filter-btn');
+        const videoCards = document.querySelectorAll('.video-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-white', 'text-black');
+                    b.classList.add('bg-gray-800', 'text-white');
+                });
+                
+                // Add active class to clicked button
+                btn.classList.add('active', 'bg-white', 'text-black');
+                btn.classList.remove('bg-gray-800', 'text-white');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                // Show/hide video cards based on filter
+                videoCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Play Button Click
+        const playBtns = document.querySelectorAll('.play-btn');
+        
+        playBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Video playback functionality would be implemented here.');
+            });
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Validate form
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('Thank you for your message! I will get back to you soon.');
+            contactForm.reset();
+        });
+        
+
+        
+        // Animation on Scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.video-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('animate-fade-in');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
